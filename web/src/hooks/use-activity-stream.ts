@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useAppStore } from "@/store/workspace";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
+import { getApiBase } from "@/lib/api-base";
 
 export function useActivityStream() {
   const addActivity = useAppStore((s) => s.addActivity);
@@ -15,7 +15,7 @@ export function useActivityStream() {
 
     async function bootstrap() {
       try {
-        const res = await fetch(`${API_BASE}/api/v1/activity/recent?limit=20`, { cache: "no-store" });
+        const res = await fetch(`${getApiBase()}/api/v1/activity/recent?limit=20`, { cache: "no-store" });
         if (res.ok && !cancelled) {
           const items = await res.json();
           setFeed(
@@ -32,7 +32,7 @@ export function useActivityStream() {
         /* API may not be up yet */
       }
 
-      es = new EventSource(`${API_BASE}/api/v1/activity/stream`);
+      es = new EventSource(`${getApiBase()}/api/v1/activity/stream`);
       es.onmessage = (event) => {
         try {
           const data = JSON.parse(event.data);

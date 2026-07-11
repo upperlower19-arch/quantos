@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import type { EvidenceItem } from "@/lib/types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
+import { getApiBase } from "@/lib/api-base";
 
 export interface ChatMessage {
   id: string;
@@ -28,7 +28,7 @@ export function useStreamingChat() {
     abortRef.current = new AbortController();
 
     try {
-      const res = await fetch(`${API_BASE}/api/v1/assistant/chat/stream`, {
+      const res = await fetch(`${getApiBase()}/api/v1/assistant/chat/stream`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text }),

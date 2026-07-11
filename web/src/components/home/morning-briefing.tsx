@@ -40,7 +40,7 @@ export function MorningBriefing() {
   if (error || !data) {
     return (
       <div className="rounded-lg border border-[var(--error)]/30 bg-[var(--error)]/5 p-6 text-sm text-[var(--error)]">
-        Cannot load briefing — ensure the API is running at localhost:8000
+        Cannot load briefing — API unreachable. Start the backend with <code>make up</code> and set <code>API_URL</code> on Vercel.
       </div>
     );
   }
