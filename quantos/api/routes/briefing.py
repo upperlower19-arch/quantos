@@ -79,7 +79,8 @@ def _briefing_type(hour: int) -> tuple[str, str]:
     return "evening", "Good evening."
 
 
-@router.get("/", response_model=MorningBriefing)
+@router.get("", response_model=MorningBriefing)
+@router.get("/", response_model=MorningBriefing, include_in_schema=False)
 async def get_morning_briefing(
     db: AsyncSession = Depends(get_db),
 ) -> MorningBriefing:
